@@ -1,0 +1,95 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #12263a;
+  --card: #1b3b5a;
+  --cell: #12263a;
+  --text: #f1f7fb;
+  --muted: #9bb8cf;
+  --x: #38bdf8;
+  --o: #fb923c;
+  --win: #4ade80;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  padding: 16px;
+}
+
+.game {
+  width: 100%;
+  max-width: 400px;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+h1 { font-size: 1.8rem; margin-bottom: 16px; }
+
+.modes { display: flex; gap: 8px; margin-bottom: 16px; }
+.mode {
+  flex: 1;
+  padding: 8px;
+  background: none;
+  color: var(--muted);
+  border: 1px solid var(--muted);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.mode.active { background: var(--x); color: #06202e; border-color: var(--x); font-weight: 600; }
+
+.scoreboard { display: flex; justify-content: space-around; margin-bottom: 14px; }
+.score span { display: block; color: var(--muted); font-size: 0.9rem; }
+.score strong { font-size: 1.8rem; }
+
+.status { min-height: 28px; font-size: 1.1rem; font-weight: 600; margin-bottom: 14px; }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.cell {
+  aspect-ratio: 1;
+  background: var(--cell);
+  border: none;
+  border-radius: 12px;
+  font-size: 3rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.cell:hover:not(:disabled) { background: #1f4468; }
+.cell.x { color: var(--x); }
+.cell.o { color: var(--o); }
+.cell.win { background: var(--win); color: #06220f; }
+.cell:disabled { cursor: not-allowed; }
+
+.actions { display: flex; gap: 10px; }
+.btn {
+  flex: 1;
+  padding: 10px;
+  background: var(--x);
+  color: #06202e;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn.secondary { background: none; color: var(--muted); border: 1px solid var(--muted); }
+.btn.secondary:hover { color: var(--text); border-color: var(--text); }
+
+.cell:focus-visible, .btn:focus-visible, .mode:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cell { transition: none; }
+}
